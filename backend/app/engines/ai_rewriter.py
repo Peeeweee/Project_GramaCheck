@@ -15,7 +15,7 @@ import requests
 from .rules_engine import WORDY_PHRASES, run_languagetool_check, split_sentences_smart
 
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
 OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
 HF_REWRITE_MODEL = os.environ.get("HF_REWRITE_MODEL", "Qwen/Qwen2.5-72B-Instruct")
 
@@ -206,21 +206,31 @@ def _call_openai_compat(url: str, api_key: str, model: str, system_prompt: str, 
 
 
 def _call_gemini(api_key: str, system_prompt: str, user_prompt: str) -> str:
-    if api_key.startswith("AQ."):
-        url = f"https://aiplatform.googleapis.com/v1/publishers/google/models/{GEMINI_MODEL}:generateContent?key={api_key}"
-    else:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={api_key}"
-    r = requests.post(
-        url,
-        json={
-            "contents": [{"role": "user", "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]}],
-            "generationConfig": {"temperature": 0.25},
-        },
-        timeout=25,
-    )
-    r.raise_for_status()
-    candidates = r.json().get("candidates") or []
-    return candidates[0]["content"]["parts"][0]["text"].strip() if candidates else ""
+    last_err: Optional[Exception] = None
+    for model_id in (GEMINI_MODEL, "gemini-3.1-flash-lite", "gemma-4-31b-it"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+        try:
+            r = requests.post(
+                url,
+                json={
+                    "contents": [{"role": "user", "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]}],
+                    "generationConfig": {"temperature": 0.25},
+                },
+                timeout=25,
+            )
+            r.raise_for_status()
+            candidates = r.json().get("candidates") or []
+            if candidates:
+                parts = candidates[0].get("content", {}).get("parts") or []
+                txt = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                if txt:
+                    return txt
+        except Exception as e:
+            last_err = e
+            continue
+    if last_err:
+        raise last_err
+    return ""
 
 
 def _resolve_cloud_call(
