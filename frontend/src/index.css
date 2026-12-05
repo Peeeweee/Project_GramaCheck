@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gf-primary: #027e6f;
+  --gf-secondary: #2da58a;
+  --gf-accent: #19cfa3;
+  --gf-bg: #f4f7f6;
+  --gf-paper: #ffffff;
+  --gf-surface: #f9fafb;
+  --gf-border: #e3e6e8;
+  --gf-text: #232627;
+  --gf-text-sub: #5c636a;
+  --gf-text-muted: #9299a1;
+  --gf-error: #ff5a5f;
+  --gf-clarity: #2563eb;
+  --gf-engagement: #027e6f;
+  --gf-delivery: #d97706;
+}
+
+[data-theme="dark"] {
+  --gf-primary: #19cfa3;
+  --gf-secondary: #2da58a;
+  --gf-accent: #19cfa3;
+  --gf-bg: #08100e;
+  --gf-paper: #0e1916;
+  --gf-surface: #12211d;
+  --gf-border: #1e332d;
+  --gf-text: #eaf4f1;
+  --gf-text-sub: #a3bdb6;
+  --gf-text-muted: #6c877f;
+  --gf-error: #ff6b70;
+  --gf-clarity: #60a5fa;
+  --gf-engagement: #19cfa3;
+  --gf-delivery: #fbbf24;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--gf-bg);
+  color: var(--gf-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gf-paper {
+  background-color: var(--gf-paper);
+  border: 1px solid var(--gf-border);
+}
+
+.gf-surface {
+  background-color: var(--gf-surface);
+  border: 1px solid var(--gf-border);
+}
+
+.gf-brand-grad {
+  background: linear-gradient(135deg, #027e6f 0%, #2da58a 60%, #19cfa3 100%);
+  color: #ffffff;
+}
+
+/* Synchronized Editor Highlight Underlines */
+.gf-hl-correctness {
+  background-color: rgba(255, 90, 95, 0.14);
+  border-bottom: 2.5px solid var(--gf-error);
+  border-radius: 3px 3px 0 0;
+}
+
+.gf-hl-clarity {
+  background-color: rgba(37, 99, 235, 0.12);
+  border-bottom: 2.5px solid var(--gf-clarity);
+  border-radius: 3px 3px 0 0;
+}
+
+.gf-hl-engagement {
+  background-color: rgba(2, 126, 111, 0.13);
+  border-bottom: 2.5px solid var(--gf-engagement);
+  border-radius: 3px 3px 0 0;
+}
+
+.gf-hl-delivery {
+  background-color: rgba(217, 119, 6, 0.14);
+  border-bottom: 2.5px solid var(--gf-delivery);
+  border-radius: 3px 3px 0 0;
+}
+
+.gf-hl-active {
+  background-color: rgba(25, 207, 163, 0.28) !important;
+  outline: 2px solid var(--gf-primary);
+  border-radius: 3px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 140, 135, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 126, 111, 0.55);
+}
