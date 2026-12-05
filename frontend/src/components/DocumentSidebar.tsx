@@ -121,7 +121,7 @@ export const DocumentSidebar: React.FC<Props> = ({
           <div className="flex-1 overflow-y-auto space-y-1.5 pr-0.5">
             {documents.map((d) => {
               const active = d.id === activeDoc.id;
-              const wc = d.text.trim() ? d.text.trim().split(/\s+/).length : 0;
+              const wc = (d.text.match(/\b[A-Za-z0-9'-]+\b/g) || []).length;
               return (
                 <div
                   key={d.id}

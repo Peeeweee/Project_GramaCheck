@@ -74,7 +74,9 @@ export default function App() {
   const [activeDocId, setActiveDocId] = useState<string>("");
   const [glossary, setGlossary] = useState<string[]>(() => loadGlossary());
   const [language, setLanguage] = useState("en-US");
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 1120 : true
+  );
   const [zenMode, setZenMode] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolPanelId>("proofread");
   const [uploadingDoc, setUploadingDoc] = useState(false);
@@ -185,6 +187,20 @@ export default function App() {
       cancelled = true;
     };
   }, [activeDoc.text, glossary]);
+
+  // Instant client-side stats so editor footer NEVER displays 0 words on initial load!
+  useEffect(() => {
+    const clean = activeDoc.text.trim();
+    const words = clean.match(/\b[A-Za-z0-9'-]+\b/g) || [];
+    const sents = clean ? clean.split(/[.!?]+(?:\s+|$)/).filter((s) => s.trim().length > 1).length : 0;
+    setStats((prev) => ({
+      ...prev,
+      word_count: words.length,
+      char_count: clean.length,
+      sentence_count: Math.max(words.length ? 1 : 0, sents),
+      reading_time_sec: Math.ceil((words.length / 238) * 60),
+    }));
+  }, [activeDoc.text]);
 
   // Tier 2: Debounced Backend Analysis
   useEffect(() => {
@@ -665,9 +681,9 @@ export default function App() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#027E6F] text-white text-xs font-semibold shadow-xl flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-[#19CFA3]" />
-          {toast}
+        <div className="fixed top-16 right-16 z-50 px-4 py-2 rounded-full bg-[#027E6F] text-white text-xs font-semibold shadow-xl flex items-center gap-2 max-w-md">
+          <Sparkles className="w-3.5 h-3.5 text-[#19CFA3] shrink-0" />
+          <span className="truncate">{toast}</span>
         </div>
       )}
     </div>

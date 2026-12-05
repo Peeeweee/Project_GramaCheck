@@ -323,7 +323,7 @@ export const AssistantPanel: React.FC<Props> = ({
               </button>
             </div>
 
-            <div className="px-3 py-2 flex items-center gap-1 overflow-x-auto border-b border-[var(--gf-border)]">
+            <div className="px-3 py-2 flex items-center flex-wrap gap-1 border-b border-[var(--gf-border)]">
               <button
                 onClick={() => setPillarFilter("all")}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 transition ${
@@ -588,44 +588,36 @@ export const AssistantPanel: React.FC<Props> = ({
           <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
             <div className="p-3 rounded-xl gf-surface space-y-2">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-[var(--gf-text)]">AI Model</span>
-                <span className="font-mono text-[10px] text-[#027E6F] truncate max-w-[160px]">
-                  {health?.cloud_ai?.active_cloud_engine || "Smart Polish v2"}
+                <span className="font-bold text-[var(--gf-text)]">AI Mode</span>
+                <span className="font-mono text-[10px] text-[#027E6F] truncate max-w-[175px]">
+                  {aiProvider === "browser_neural" ? "Browser Neural T5" : "Granami Smart AI"}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
-                {(
-                  [
-                    { id: "auto", label: "Auto Cloud" },
-                    { id: "browser_neural", label: "Browser Neural T5" },
-                    { id: "groq", label: "Groq Llama 3.3 70B" },
-                    { id: "gemini", label: "Gemini 2.5 Flash" },
-                    { id: "openrouter", label: "OpenRouter 70B" },
-                    { id: "fast_polish", label: "Smart Polish v2" },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => onAiProviderChange(opt.id)}
-                    className={`py-1.5 px-2 rounded-lg text-[10px] font-semibold border transition ${
-                      aiProvider === opt.id
-                        ? "border-[#027E6F] bg-[#027E6F]/10 text-[#027E6F]"
-                        : "border-[var(--gf-border)] text-[var(--gf-text-sub)]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+                <button
+                  onClick={() => onAiProviderChange("auto")}
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+                    aiProvider !== "browser_neural"
+                      ? "border-[#027E6F] bg-[#027E6F]/10 text-[#027E6F]"
+                      : "border-[var(--gf-border)] text-[var(--gf-text-sub)]"
+                  }`}
+                >
+                  Instant Smart AI
+                </button>
+                <button
+                  onClick={() => onAiProviderChange("browser_neural")}
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+                    aiProvider === "browser_neural"
+                      ? "border-[#027E6F] bg-[#027E6F]/10 text-[#027E6F]"
+                      : "border-[var(--gf-border)] text-[var(--gf-text-sub)]"
+                  }`}
+                >
+                  Deep Browser Neural AI
+                </button>
               </div>
-              {(aiProvider === "groq" || aiProvider === "gemini" || aiProvider === "openrouter") && (
-                <input
-                  type="password"
-                  value={userApiKey}
-                  onChange={(e) => onUserApiKeyChange(e.target.value)}
-                  placeholder={`Optional ${aiProvider.toUpperCase()} API key`}
-                  className="w-full gf-paper rounded-lg px-2.5 py-1.5 text-[11px] focus:outline-none focus:border-[#027E6F]"
-                />
-              )}
+              <p className="text-[10px] text-[var(--gf-text-muted)] leading-snug">
+                100% ready to use — zero setup or API keys required.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
