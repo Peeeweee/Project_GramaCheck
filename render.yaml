@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: granami-writing-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: ENABLE_LOCAL_MODELS
+        value: "0"
