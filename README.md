@@ -1,14 +1,14 @@
-# Granami — Open-Source AI Writing, Grammar & Citation Studio
+# GramaCheck — Open-Source AI Writing, Grammar & Citation Studio
 
 **100% Free • Zero Login • Open-Source Alternative to Grammarly Pro**
 
-Granami combines fast open-source grammar engines, browser-side neural AI, optional 70B cloud LLMs, and a **triple-database academic citation verifier** (`CrossRef` + `OpenAlex` + `Europe PMC`) in a clean, distraction-free emerald-teal writing studio.
+GramaCheck combines fast open-source grammar engines, browser-side neural AI, optional 70B cloud LLMs, and a **triple-database academic citation verifier** (`CrossRef` + `OpenAlex` + `Europe PMC`) in a clean, distraction-free emerald-teal writing studio.
 
 ---
 
 ## Features (All 10 Pro Tools Free)
 
-1. **Granami Proofread (`<10 ms` offline + Deep Rules):**
+1. **GramaCheck Proofread (`<10 ms` offline + Deep Rules):**
    - In-browser **Harper WASM** (`Automattic/harper`) + **LanguageTool** + built-in **Scientific & Biomedical Lexicon** (`0.0%` false-positive rate on terms like `monolayer`, `brightfield`, `erythrocytes`, and `(Author, Year)` citations).
    - 4-pillar scoring (`Grammar`, `Clarity`, `Engagement`, `Delivery`) + Writing Goals (`General / Academic / Business / Creative` + `Casual / Neutral / Formal`) + **Deep AI Review**.
 2. **Triple-Database Citation Double-Verifier & Plagiarism Scanner:**
@@ -22,7 +22,7 @@ Granami combines fast open-source grammar engines, browser-side neural AI, optio
    - Measures burstiness + flags LLM cliché phrases (`100%` classification accuracy on benchmark) and humanizes stiff AI drafts (`-42 pts` average AI-score drop in `363 ms`).
 5. **AI Essay Grader (`A+` to `F`):**
    - 4-dimension calibrated rubric (`Grammar & Mechanics`, `Clarity & Flow`, `Depth & Evidence`, `Voice & Authenticity`).
-6. **Reader Reactions & Ask Granami AI Chat:**
+6. **Reader Reactions & Ask GramaCheck AI Chat:**
    - Simulates how a Professor, Hiring Manager, or General Reader responds + document-aware AI chat with 1-click **+ Insert into Doc**.
 7. **Tone Radar, Readability & Document Manager:**
    - Zero-login IndexedDB document library with **History snapshots**, **Custom Terms glossary**, **Trash with Restore**, and full **`.docx`, `.pdf`, `.md`, `.txt` upload & export**.
@@ -41,7 +41,7 @@ cd ../frontend
 npm install
 npm run build
 
-# 3. Run Granami (serves API + UI on http://127.0.0.1:8001)
+# 3. Run GramaCheck (serves API + UI on http://127.0.0.1:8001)
 cd ../backend
 uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
