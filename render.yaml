@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: granami-writing-studio
+    name: gramacheck-writing-studio
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
