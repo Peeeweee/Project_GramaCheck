@@ -60,7 +60,7 @@ const BUILTIN_SCIENTIFIC_TERMS = new Set([
   "immunofluorescence", "biocompatible", "nanoparticles", "bioinformatics", "genomics", "proteomics",
   "transcriptomics", "metabolomics", "phylogenetic", "mutagenesis", "pathogenicity", "biomarker",
   "biomarkers", "preprint", "preprints", "dataset", "datasets", "hyperparameter", "hyperparameters",
-  "tokenization", "embeddings", "quantized", "inference", "granami", "coedit", "harper",
+  "tokenization", "embeddings", "quantized", "inference", "gramacheck", "coedit", "harper",
   "languagetool", "openalex", "crossref", "cellpose", "mobilenet", "onnx", "webgpu", "wasm",
 ]);
 
