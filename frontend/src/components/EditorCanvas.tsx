@@ -110,7 +110,7 @@ export const EditorCanvas: React.FC<Props> = ({
             disabled={!text.trim() || rewriting}
             onClick={onQuickAiFixAll}
             className="gf-brand-grad px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-95 disabled:opacity-40 transition"
-            title="Polish the full document with Granami AI"
+            title="Polish the full document with GramaCheck AI"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {rewriting ? "Polishing..." : "AI Polish"}
@@ -204,12 +204,12 @@ export const EditorCanvas: React.FC<Props> = ({
           onClick={handleCaretCheck}
           onKeyUp={handleCaretCheck}
           spellCheck={false}
-          placeholder="Start typing, upload a .docx/.pdf below, or ask Granami AI to draft an email or essay..."
+          placeholder="Start typing, upload a .docx/.pdf below, or ask GramaCheck AI to draft an email or essay..."
           className="absolute inset-0 w-full h-full px-8 py-6 bg-transparent resize-none focus:outline-none font-serif text-[17px] leading-[1.85] text-[var(--gf-text)] caret-[#027E6F] placeholder:text-[var(--gf-text-muted)]"
         />
       </div>
 
-      {/* Quick-Action Pill Dock (Upload | Draft an email | Write an essay | Ask Granami) */}
+      {/* Quick-Action Pill Dock (Upload | Draft an email | Write an essay | Ask GramaCheck) */}
       <div className="px-6 py-2 border-t border-[var(--gf-border)] flex items-center justify-center gap-2 flex-wrap bg-[var(--gf-paper)]">
         <label className="px-3 py-1.5 rounded-full gf-surface hover:border-[#027E6F] text-xs font-semibold text-[var(--gf-text-sub)] hover:text-[#027E6F] flex items-center gap-1.5 cursor-pointer transition">
           <Upload className="w-3.5 h-3.5 text-[#027E6F]" />
@@ -244,7 +244,7 @@ export const EditorCanvas: React.FC<Props> = ({
           className="px-3 py-1.5 rounded-full gf-surface hover:border-[#027E6F] text-xs font-semibold text-[var(--gf-text)] flex items-center gap-1.5 transition"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#027E6F]" />
-          Ask Granami AI
+          Ask GramaCheck AI
         </button>
       </div>
 
