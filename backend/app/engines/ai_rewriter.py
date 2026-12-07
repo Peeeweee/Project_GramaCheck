@@ -1,8 +1,8 @@
 """
-Granami Smart Cloud + Built-in Zero-Error AI Engine (<1s latency, <90MB RAM on Render!)
+GramaCheck Smart Cloud + Built-in Zero-Error AI Engine (<1s latency, <90MB RAM on Render!)
 NEVER crashes with 401/403/404/500 and NEVER nags non-technical users for API keys.
 If a valid cloud key (Groq / Gemini / OpenRouter / HF) is configured on Render, it uses
-70B cloud intelligence automatically; otherwise it seamlessly runs Granami's built-in
+70B cloud intelligence automatically; otherwise it seamlessly runs GramaCheck's built-in
 Smart Polish v3, Multi-Style Paraphraser, and Deep Style Reviewer!
 """
 import json
@@ -168,7 +168,7 @@ def get_cloud_ai_status() -> Dict[str, Any]:
         if has_openrouter
         else f"HF Cloud ({HF_REWRITE_MODEL.split('/')[-1]})"
         if has_hf
-        else "Granami Smart AI (Instant)"
+        else "GramaCheck Smart AI (Instant)"
     )
     return {
         "groq_enabled": has_groq,
@@ -243,7 +243,7 @@ def _resolve_cloud_call(
     """
     Safely attempts configured cloud LLMs. NEVER raises HTTP 401/403/404/500 to the user —
     if a key is missing, invalid, or rate-limited, marks it degraded and returns None so
-    Granami's built-in smart engine responds seamlessly!
+    GramaCheck's built-in smart engine responds seamlessly!
     """
     groq_key = (user_api_key if provider == "groq" and user_api_key else os.environ.get("GROQ_API_KEY", "")).strip()
     gemini_key = (user_api_key if provider == "gemini" and user_api_key else os.environ.get("GEMINI_API_KEY", "")).strip()
@@ -272,7 +272,7 @@ def _resolve_cloud_call(
                     OPENROUTER_MODEL,
                     system_prompt,
                     user_prompt,
-                    extra_headers={"HTTP-Referer": "https://granami-writing-studio.onrender.com", "X-Title": "Granami"},
+                    extra_headers={"HTTP-Referer": "https://gramacheck-writing-studio.onrender.com", "X-Title": "GramaCheck"},
                     temp=temp,
                 )
                 return res, f"OpenRouter ({OPENROUTER_MODEL.split('/')[-1]})"
@@ -307,11 +307,11 @@ def rewrite_fast_polish(
     formality: str = "neutral",
 ) -> Dict[str, Any]:
     """
-    Zero-API-key, <0.5s, 0-MB-GPU Granami Smart AI Rewriter:
+    Zero-API-key, <0.5s, 0-MB-GPU GramaCheck Smart AI Rewriter:
     Handles ALL 8 modes (grammar, clarity, concise, formal, casual, paraphrase, simplify, neutral)
     cleanly while protecting proper nouns and custom glossary terms.
     """
-    safe_terms = {"granami", "coedit", "harper", "languagetool", "openalex", "rewriter"}
+    safe_terms = {"gramacheck", "coedit", "harper", "languagetool", "openalex", "rewriter"}
     if glossary:
         safe_terms |= {g.strip().lower() for g in glossary if g.strip()}
 
@@ -381,7 +381,7 @@ def rewrite_fast_polish(
     revised = re.sub(r"[ \t]{2,}", " ", revised)
     return {
         "rewritten": revised,
-        "engine": f"Granami Smart AI ({mode.capitalize()})",
+        "engine": f"GramaCheck Smart AI ({mode.capitalize()})",
         "mode": mode,
     }
 
@@ -406,7 +406,7 @@ def smart_rewrite(
     goal_ctx = _build_goal_context(audience, formality)
     gloss_ctx = f" Never alter these protected terms: {', '.join(glossary[:25])}." if glossary else ""
     system_prompt = (
-        f"You are Granami, an elite AI writing editor. {inst} {goal_ctx}{gloss_ctx} "
+        f"You are GramaCheck, an elite AI writing editor. {inst} {goal_ctx}{gloss_ctx} "
         f"Return ONLY the revised text with no preamble, no quotes, and no explanation."
     )
     temp = 0.2 if mode in ("grammar", "clarity", "concise") else 0.45
@@ -431,7 +431,7 @@ def _builtin_deep_review(text: str, audience: str, formality: str) -> List[Dict[
         issues.append(
             {
                 "id": f"deep_{len(issues)}_{start}_{end}",
-                "source": "Granami Deep AI",
+                "source": "GramaCheck Deep AI",
                 "pillar": pillar,
                 "title": title,
                 "message": msg,
@@ -488,8 +488,8 @@ def _builtin_deep_review(text: str, audience: str, formality: str) -> List[Dict[
             [],
         )
 
-    # 5. Subject-verb agreement on singular brand/noun + base verb (e.g. "Granami combine")
-    for m in re.finditer(r"\b(Granami)\s+(combine|allow|provide|offer|help)\b", text):
+    # 5. Subject-verb agreement on singular brand/noun + base verb (e.g. "GramaCheck combine")
+    for m in re.finditer(r"\b(GramaCheck)\s+(combine|allow|provide|offer|help)\b", text):
         _add(
             m.start(),
             m.end(),
@@ -511,15 +511,15 @@ def deep_ai_review(
 ) -> Dict[str, Any]:
     """
     Deep Span-Level Review: uses Cloud 70B LLM if available, and ALWAYS falls back
-    seamlessly to Granami's built-in Deep Style & Agreement Reviewer (zero setup required!).
+    seamlessly to GramaCheck's built-in Deep Style & Agreement Reviewer (zero setup required!).
     """
     clean = text.strip()
     if len(clean) < 15:
-        return {"issues": [], "engine": "Granami Deep AI"}
+        return {"issues": [], "engine": "GramaCheck Deep AI"}
 
     goal_ctx = _build_goal_context(audience, formality)
     system_prompt = (
-        "You are Granami Deep AI Reviewer. Analyze the user's text and return ONLY a valid JSON array "
+        "You are GramaCheck Deep AI Reviewer. Analyze the user's text and return ONLY a valid JSON array "
         "(no markdown code fences) of up to 8 high-impact writing improvements. Each item MUST have:\n"
         '{"original": "<exact substring from text>", "replacement": "<improved version>", '
         '"pillar": "correctness|clarity|engagement|delivery", "title": "<2-4 word label>", '
@@ -571,4 +571,4 @@ def deep_ai_review(
 
     # Seamless zero-key built-in Deep Review!
     builtin = _builtin_deep_review(text, audience, formality)
-    return {"issues": builtin, "engine": "Granami Deep AI (Instant)"}
+    return {"issues": builtin, "engine": "GramaCheck Deep AI (Instant)"}
