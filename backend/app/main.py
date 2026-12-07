@@ -1,5 +1,5 @@
 """
-GrammaForge — Open-Source AI Writing & Grammar Studio Backend (FastAPI)
+GramaCheck — Open-Source AI Writing & Grammar Studio Backend (FastAPI)
 Zero Login • 100% Free • Local RTX GPU CoEdIT-Large + LanguageTool + GoEmotions + OpenAlex
 """
 import io
@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .engines.ai_rewriter import deep_ai_review, get_cloud_ai_status, smart_rewrite
-from .engines.granami_tools import (
+from .engines.gramacheck_tools import (
     extract_uploaded_document,
     run_ai_chat,
     run_ai_detector,
@@ -42,7 +42,7 @@ from .engines.tone_ai import analyze_tone, get_tone_status, warmup_tone_async
 BASE_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 
-app = FastAPI(title="Granami — Open-Source AI Writing Studio", version="1.0.0")
+app = FastAPI(title="GramaCheck — Open-Source AI Writing Studio", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -107,7 +107,7 @@ class ExportPayload(BaseModel):
 def health():
     return {
         "status": "ok",
-        "app": "Granami",
+        "app": "GramaCheck",
         "cloud_ai": get_cloud_ai_status(),
         "coedit": get_coedit_status(),
         "tone": get_tone_status(),
