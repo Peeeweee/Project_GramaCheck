@@ -115,7 +115,7 @@ const REWRITE_MODES: { id: RewriteMode; label: string; desc: string }[] = [
 
 const TOOL_RAIL: { id: ToolPanelId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "chat", label: "AI Chat", icon: MessageSquare },
-  { id: "proofread", label: "Granami", icon: ShieldCheck },
+  { id: "proofread", label: "GramaCheck", icon: ShieldCheck },
   { id: "detector", label: "AI Detector", icon: ScanSearch },
   { id: "rewriter", label: "AI Rewriter", icon: Wand2 },
   { id: "humanizer", label: "Humanizer", icon: HeartHandshake },
@@ -288,7 +288,7 @@ export const AssistantPanel: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* TOOL 1: GRANAMI PROOFREAD */}
+        {/* TOOL 1: GRAMACHECK PROOFREAD */}
         {activeTool === "proofread" && (
           <div className="flex-1 flex flex-col min-h-0">
             <div className="px-3 py-2 border-b border-[var(--gf-border)] flex items-center justify-between gap-1.5 gf-surface">
@@ -440,13 +440,13 @@ export const AssistantPanel: React.FC<Props> = ({
           </div>
         )}
 
-        {/* TOOL 2: ASK GRANAMI AI CHAT */}
+        {/* TOOL 2: ASK GRAMACHECK AI CHAT */}
         {activeTool === "chat" && (
           <div className="flex-1 flex flex-col min-h-0">
             <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
               {chatMessages.length === 0 && (
                 <div className="p-3 rounded-xl gf-surface space-y-2 text-xs text-[var(--gf-text-sub)]">
-                  <div className="font-bold text-[var(--gf-text)]">Ask Granami anything about your draft</div>
+                  <div className="font-bold text-[var(--gf-text)]">Ask GramaCheck anything about your draft</div>
                   <div className="flex flex-wrap gap-1.5">
                     {["Draft a professional email", "Write an essay outline", "Summarize my draft", "Make this more persuasive"].map((q) => (
                       <button
@@ -486,7 +486,7 @@ export const AssistantPanel: React.FC<Props> = ({
               {chatLoading && (
                 <div className="p-3 rounded-xl gf-surface text-xs text-[#027E6F] flex items-center gap-2">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  Granami is thinking...
+                  GramaCheck is thinking...
                 </div>
               )}
             </div>
@@ -503,7 +503,7 @@ export const AssistantPanel: React.FC<Props> = ({
               <input
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask Granami to draft or refine..."
+                placeholder="Ask GramaCheck to draft or refine..."
                 className="flex-1 gf-surface rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#027E6F]"
               />
               <button
@@ -590,7 +590,7 @@ export const AssistantPanel: React.FC<Props> = ({
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-[var(--gf-text)]">AI Mode</span>
                 <span className="font-mono text-[10px] text-[#027E6F] truncate max-w-[175px]">
-                  {aiProvider === "browser_neural" ? "Browser Neural T5" : "Granami Smart AI"}
+                  {aiProvider === "browser_neural" ? "Browser Neural T5" : "GramaCheck Smart AI"}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -637,7 +637,7 @@ export const AssistantPanel: React.FC<Props> = ({
             {rewriting && (
               <div className="p-3.5 rounded-xl gf-surface flex items-center gap-2 text-xs text-[#027E6F] font-semibold">
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                <span>{browserAiProgress || "Rewriting with Granami AI..."}</span>
+                <span>{browserAiProgress || "Rewriting with GramaCheck AI..."}</span>
               </div>
             )}
             {renderDiffCard()}
@@ -941,7 +941,7 @@ export const AssistantPanel: React.FC<Props> = ({
         )}
       </aside>
 
-      {/* VERTICAL GRANAMI AI TOOL RAIL (Grammarly-inspired right rail, 100% Free!) */}
+      {/* VERTICAL GRAMACHECK AI TOOL RAIL (Grammarly-inspired right rail, 100% Free!) */}
       <nav className="w-[54px] gf-paper rounded-2xl py-2 flex flex-col items-center gap-1 overflow-y-auto shrink-0 shadow-sm">
         {TOOL_RAIL.map((item) => {
           const Icon = item.icon;
