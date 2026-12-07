@@ -1,10 +1,10 @@
 """
-Granami Super-Tools Backend (100% Free, Zero Paywall, <90MB RAM Render-Ready):
+GramaCheck Super-Tools Backend (100% Free, Zero Paywall, <90MB RAM Render-Ready):
 - AI Detector (burstiness, sentence-length variance, AI-cliché density, highlighted spans)
 - Humanizer (cloud LLM or smart natural-rhythm de-robotizer)
 - Reader Reactions (Professor / Recruiter / General Reader feedback)
 - AI Grader (A+ to F letter grade + 4-dimension rubric + actionable tips)
-- Ask Granami AI Chat (document-aware assistant + Draft Email / Write Essay templates)
+- Ask GramaCheck AI Chat (document-aware assistant + Draft Email / Write Essay templates)
 - Multi-format Document Upload Extractor (.docx, .pdf, .md, .txt)
 """
 import io
@@ -156,7 +156,7 @@ def run_humanizer(
         return {"rewritten": "", "engine": "none"}
 
     system_prompt = (
-        "You are Granami Humanizer. Rewrite the user's text so it sounds unmistakably written by a smart, "
+        "You are GramaCheck Humanizer. Rewrite the user's text so it sounds unmistakably written by a smart, "
         "authentic human: vary sentence lengths naturally, replace stiff AI clichés (like 'delve', 'tapestry', "
         "'furthermore', 'pivotal', 'it is important to note') with crisp everyday verbs, keep the exact facts and meaning, "
         "and return ONLY the humanized text with no preamble."
@@ -164,7 +164,7 @@ def run_humanizer(
     cloud = _resolve_cloud_call(provider, user_api_key, system_prompt, clean, temp=0.6)
     if cloud:
         out, engine = cloud
-        return {"rewritten": out or clean, "engine": f"Granami Humanizer ({engine})"}
+        return {"rewritten": out or clean, "engine": f"GramaCheck Humanizer ({engine})"}
 
     # Instant built-in humanizer (replaces all major AI clichés + softens stiff transitions)
     human_swaps = [
@@ -218,7 +218,7 @@ def run_humanizer(
             return repl[:1].upper() + repl[1:] if orig[:1].isupper() else repl
         revised = pattern.sub(_keep_case, revised)
     revised = re.sub(r"[ \t]{2,}", " ", revised)
-    return {"rewritten": revised, "engine": "Granami Instant Humanizer v2 (Free)"}
+    return {"rewritten": revised, "engine": "GramaCheck Instant Humanizer v2 (Free)"}
 
 
 def run_reader_reactions(
@@ -277,7 +277,7 @@ def run_reader_reactions(
         "summary": f"Your {stats['word_count']}-word draft reads at a Grade {stats['grade_level']} level (~{max(1, round(stats['reading_time_sec']/60))} min read).",
         "strengths": strengths,
         "questions": questions,
-        "engine": "Granami Fast Reader Simulator",
+        "engine": "GramaCheck Fast Reader Simulator",
     }
 
 
@@ -353,7 +353,7 @@ def run_ai_grader(
             {"name": "Depth & Evidence", "score": depth, "note": f"{stats['paragraph_count']} paragraph(s), {citations_cnt} in-text citation(s)."},
             {"name": "Voice & Authenticity", "score": authenticity, "note": ai_det["verdict"]},
         ],
-        "engine": "Granami Calibrated Rubric Grader v2",
+        "engine": "GramaCheck Calibrated Rubric Grader v2",
     }
 
 
@@ -363,13 +363,13 @@ def run_ai_chat(
     provider: str = "auto",
     user_api_key: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Ask Granami AI Chat — ALWAYS gives a helpful, insertable response with zero API key setup!"""
+    """Ask GramaCheck AI Chat — ALWAYS gives a helpful, insertable response with zero API key setup!"""
     q = prompt.strip()
     if not q:
         return {"reply": "", "insertable": False, "engine": "none"}
 
     system_prompt = (
-        "You are Granami AI, a brilliant, concise writing assistant. Help the user draft, brainstorm, "
+        "You are GramaCheck AI, a brilliant, concise writing assistant. Help the user draft, brainstorm, "
         "summarize, or improve their document. If the user asks you to draft an email, essay, or paragraph, "
         "write clean ready-to-insert text."
     )
@@ -392,7 +392,7 @@ def run_ai_chat(
             "Please let me know if you'd like to schedule a brief call this week.\n\n"
             "Best regards,\n[Your Name]"
         )
-        return {"reply": reply, "insertable": True, "engine": "Granami Smart Assistant"}
+        return {"reply": reply, "insertable": True, "engine": "GramaCheck Smart Assistant"}
 
     if "essay" in ql or "outline" in ql:
         reply = (
@@ -405,7 +405,7 @@ def run_ai_chat(
             "Conclusion\n"
             "Taken together, these findings highlight the value of adopting accessible, transparent tools for every writer."
         )
-        return {"reply": reply, "insertable": True, "engine": "Granami Smart Assistant"}
+        return {"reply": reply, "insertable": True, "engine": "GramaCheck Smart Assistant"}
 
     if "summar" in ql or "tldr" in ql or "brief" in ql:
         if sents:
@@ -413,13 +413,13 @@ def run_ai_chat(
             summary = "Summary:\n" + " ".join(pick)
         else:
             summary = "Start writing a paragraph first, and I'll summarize the key takeaways for you!"
-        return {"reply": summary, "insertable": bool(sents), "engine": "Granami Smart Assistant"}
+        return {"reply": summary, "insertable": bool(sents), "engine": "GramaCheck Smart Assistant"}
 
     if any(k in ql for k in ("persuasive", "formal", "academic", "improve", "polish", "better", "rewrite", "shorter", "concise", "fix")):
         mode = "concise" if ("shorter" in ql or "concise" in ql) else "formal" if ("formal" in ql or "academic" in ql) else "clarity"
         if doc_text.strip():
             polished = rewrite_fast_polish(doc_text, mode)["rewritten"]
-            return {"reply": polished, "insertable": True, "engine": f"Granami Smart Assistant ({mode})"}
+            return {"reply": polished, "insertable": True, "engine": f"GramaCheck Smart Assistant ({mode})"}
 
     if doc_text.strip():
         grade = run_ai_grader(doc_text, "general")
@@ -429,10 +429,10 @@ def run_ai_chat(
             f"• Readability: {stats['flesch_reading_ease']} Flesch Ease (~{max(1, stats['reading_time_sec'])}s read)\n"
             f"• Tip: Try asking me to 'Summarize my draft', 'Make this more concise', 'Make this formal', or 'Draft an email'!"
         )
-        return {"reply": reply, "insertable": False, "engine": "Granami Smart Assistant"}
+        return {"reply": reply, "insertable": False, "engine": "GramaCheck Smart Assistant"}
 
     return {
-        "reply": "Hi! I'm Granami AI. Ask me to 'Draft an email', 'Write an essay outline', 'Summarize my draft', or 'Make this more persuasive'!",
+        "reply": "Hi! I'm GramaCheck AI. Ask me to 'Draft an email', 'Write an essay outline', 'Summarize my draft', or 'Make this more persuasive'!",
         "insertable": False,
-        "engine": "Granami Smart Assistant",
+        "engine": "GramaCheck Smart Assistant",
     }
