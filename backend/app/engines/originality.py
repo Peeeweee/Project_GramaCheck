@@ -1,5 +1,5 @@
 """
-Granami v3 Triple-Database Citation Double-Verifier & Academic Plagiarism Scanner
+GramaCheck v3 Triple-Database Citation Double-Verifier & Academic Plagiarism Scanner
 Queries 3 independent open scholarly APIs to double-verify every citation & check text overlap:
 1. CrossRef (Official DOI Registry — https://api.crossref.org)
 2. OpenAlex (250M+ Works & Full Reconstructed Abstracts — https://api.openalex.org)
@@ -17,7 +17,7 @@ import requests
 
 from .rules_engine import STOPWORDS, split_sentences_smart
 
-HEADERS = {"User-Agent": "Granami/3.0 (https://github.com/Peeeweee/Project_Granamy; mailto:research@granami.local)"}
+HEADERS = {"User-Agent": "GramaCheck/3.0 (https://github.com/Peeeweee/Project_GramaCheck; mailto:research@gramacheck.local)"}
 
 
 def _format_citations(title: str, authors: List[str], year: Any, venue: str, doi: str) -> Dict[str, str]:
