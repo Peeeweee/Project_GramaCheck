@@ -98,7 +98,11 @@ export default function App() {
   const [aiProvider, setAiProvider] = useState<AiProvider>("auto");
   const [userApiKey, setUserApiKey] = useState<string>(() => {
     try {
-      return window.localStorage.getItem("granami_user_api_key_v1") || "";
+      return (
+        window.localStorage.getItem("gramacheck_user_api_key_v1") ||
+        window.localStorage.getItem("granami_user_api_key_v1") ||
+        ""
+      );
     } catch {
       return "";
     }
@@ -247,7 +251,7 @@ export default function App() {
     const next = Array.from(new Set([...glossary, term]));
     setGlossary(next);
     saveGlossary(next);
-    notify(`Added "${term}" to Granami Terms`);
+    notify(`Added "${term}" to GramaCheck Terms`);
   };
 
   const handleRemoveGlossaryTerm = (term: string) => {
@@ -495,7 +499,7 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen flex flex-col p-2.5 gap-2.5 overflow-hidden">
-      {/* Granami Brand Header */}
+      {/* GramaCheck Brand Header */}
       <header className="h-12 px-4 gf-paper rounded-2xl flex items-center justify-between gap-3 shrink-0 shadow-sm">
         <div className="flex items-center gap-2.5">
           {!zenMode && (
@@ -507,9 +511,9 @@ export default function App() {
               <PanelLeft className="w-4 h-4" />
             </button>
           )}
-          <img src="/favicon.svg" alt="Granami" className="w-7 h-7 rounded-xl shadow-sm" />
+          <img src="/favicon.svg" alt="GramaCheck" className="w-7 h-7 rounded-xl shadow-sm" />
           <div className="flex items-center gap-2">
-            <span className="font-extrabold text-sm tracking-tight text-[var(--gf-text)]">Granami</span>
+            <span className="font-extrabold text-sm tracking-tight text-[var(--gf-text)]">GramaCheck</span>
             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#027E6F]/10 text-[#027E6F] text-[10px] font-bold">
               <Zap className="w-2.5 h-2.5" />
               All Pro Tools Free • Zero Login
@@ -644,7 +648,7 @@ export default function App() {
             onUserApiKeyChange={(k) => {
               setUserApiKey(k);
               try {
-                window.localStorage.setItem("granami_user_api_key_v1", k);
+                window.localStorage.setItem("gramacheck_user_api_key_v1", k);
               } catch {}
             }}
             onOllamaModelChange={setOllamaModel}
