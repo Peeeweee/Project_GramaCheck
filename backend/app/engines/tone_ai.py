@@ -136,4 +136,4 @@ def analyze_tone(text: str, use_ai: bool = True) -> Dict[str, Any]:
         # Only download/load local RoBERTa when explicitly enabled (keeps Render Free Tier <100MB RAM!)
         warmup_tone_async()
 
-    return {"tones": _lexical_tone_fallback(clean), "engine": "Granami Fast Tone Radar"}
+    return {"tones": _lexical_tone_fallback(clean), "engine": "GramaCheck Fast Tone Radar"}
