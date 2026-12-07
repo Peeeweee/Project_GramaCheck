@@ -41,15 +41,20 @@ export async function listDocuments(): Promise<LocalDocument[]> {
         reject(req.error);
       };
     });
-    // Seamlessly transition any old GrammaForge starter doc to Granami!
+    // Seamlessly transition any old GrammaForge or Granami starter doc to GramaCheck!
     let migrated = false;
     const cleaned = docs.map((d) => {
-      if (d.title.includes("GrammaForge") || d.text.includes("GrammaForge")) {
+      if (
+        d.title.includes("GrammaForge") ||
+        d.text.includes("GrammaForge") ||
+        d.title.includes("Granami") ||
+        d.text.includes("Granami")
+      ) {
         migrated = true;
         return {
           ...d,
-          title: d.title.replace(/GrammaForge/g, "Granami"),
-          text: d.text.replace(/GrammaForge/g, "Granami"),
+          title: d.title.replace(/GrammaForge|Granami/g, "GramaCheck"),
+          text: d.text.replace(/GrammaForge|Granami/g, "GramaCheck"),
         };
       }
       return d;
@@ -130,10 +135,10 @@ export function createStarterDocument(): LocalDocument {
   const now = new Date().toISOString();
   return {
     id: `doc_${Date.now()}`,
-    title: "Welcome to Granami",
+    title: "Welcome to GramaCheck",
     text:
       "In order to write with clarity and confidence, you shouldnt have to pay an expensive monthly subscription. " +
-      "Granami combine instant offline grammar checking with Grammarly's own open-source CoEdIT AI model, " +
+      "GramaCheck combine instant offline grammar checking with Grammarly's own open-source CoEdIT AI model, " +
       "allowing you to fix grammar, improve clarity, adjust tone, and verify academic originality completely free.\n\n" +
       "Try clicking any underlined phrase to apply a 1-click fix, or open the AI Rewriter tab on the right to see a live word-by-word diff!",
     createdAt: now,
