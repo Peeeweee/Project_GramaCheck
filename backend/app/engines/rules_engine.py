@@ -1,5 +1,5 @@
 """
-Granami v2 Deep Rule Engine (LanguageTool) + Scientifically Valid Readability,
+GramaCheck v2 Deep Rule Engine (LanguageTool) + Scientifically Valid Readability,
 Proper Sentence Segmentation, Academic/Biomedical Lexicon, and 4-Pillar Scoring.
 """
 import math
@@ -25,7 +25,7 @@ SCIENTIFIC_LEXICON: Set[str] = {
     "immunofluorescence", "biocompatible", "nanoparticles", "bioinformatics", "genomics", "proteomics",
     "transcriptomics", "metabolomics", "phylogenetic", "mutagenesis", "pathogenicity", "biomarker",
     "biomarkers", "preprint", "preprints", "dataset", "datasets", "hyperparameter", "hyperparameters",
-    "tokenization", "embeddings", "quantized", "inference", "granami", "coedit", "harper",
+    "tokenization", "embeddings", "quantized", "inference", "gramacheck", "coedit", "harper",
     "languagetool", "openalex", "crossref", "cellpose", "mobilenet", "onnx", "webgpu", "wasm",
 }
 
@@ -199,7 +199,7 @@ def run_local_style_checks(text: str, glossary: List[str], audience: str = "gene
             issues.append(
                 {
                     "id": f"style_{m.start()}_{m.end()}",
-                    "source": "Granami Style",
+                    "source": "GramaCheck Style",
                     "pillar": "clarity",
                     "title": "Conciseness",
                     "message": explanation,
@@ -224,7 +224,7 @@ def run_local_style_checks(text: str, glossary: List[str], audience: str = "gene
                 issues.append(
                     {
                         "id": f"longsent_{idx}_{hl_len}",
-                        "source": "Granami Style",
+                        "source": "GramaCheck Style",
                         "pillar": "clarity",
                         "title": f"Long sentence ({w_cnt} words)",
                         "message": f"This {w_cnt}-word sentence may be dense to read. Consider splitting it into two clearer sentences.",
