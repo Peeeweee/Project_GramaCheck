@@ -17,7 +17,7 @@ GramaCheck combines fast open-source grammar engines, browser-side neural AI, op
 3. **AI Rewriter & Multi-Style Paraphraser (with Word-by-Word Diff):**
    - **Browser Neural T5** (`Xenova/LaMini-Flan-T5-248M` ONNX via `@huggingface/transformers`) — zero API keys, zero server RAM.
    - **Smart Polish v2** — `<0.4s` instant free polish with proper-noun protection.
-   - **Cloud 70B LLMs** — plug in a free `GROQ_API_KEY` (`llama-3.3-70b-versatile`), `GEMINI_API_KEY` (`gemini-2.5-flash`), `OPENROUTER_API_KEY`, or `HF_TOKEN`.
+   - **Cloud LLMs** — plug in a free `GEMINI_API_KEY` (`gemini-3-flash-preview` with `gemini-3.1-flash-lite` & `gemma-4-31b-it` fallback), `GROQ_API_KEY` (`llama-3.3-70b-versatile`), `OPENROUTER_API_KEY`, or `HF_TOKEN`.
 4. **AI Detector & Natural Humanizer:**
    - Measures burstiness + flags LLM cliché phrases (`100%` classification accuracy on benchmark) and humanizes stiff AI drafts (`-42 pts` average AI-score drop in `363 ms`).
 5. **AI Essay Grader (`A+` to `F`):**
@@ -32,6 +32,10 @@ GramaCheck combines fast open-source grammar engines, browser-side neural AI, op
 ## Quick Start (Local)
 
 ```powershell
+# 0. Clone the repository
+git clone https://github.com/Peeeweee/Project_GramaCheck.git
+cd Project_GramaCheck
+
 # 1. Install backend dependencies
 cd backend
 pip install -r requirements.deploy.txt
@@ -53,7 +57,17 @@ Or on Windows, just run `./start.ps1`.
 ## 1-Click Deploy on Render Free Tier (`<90 MB` RAM)
 
 1. Connect this GitHub repository to **Render -> New Web Service** (auto-detects `Dockerfile` and `render.yaml`).
-2. *(Optional)* Add a free **`GROQ_API_KEY`** or **`GEMINI_API_KEY`** under **Environment** for `<0.4s` 70B cloud rewrites and Deep AI Review.
+2. *(Optional)* Add a free **`GEMINI_API_KEY`** or **`GROQ_API_KEY`** under **Environment** for `<0.4s` cloud rewrites and Deep AI Review.
+
+### Optional Environment Variables
+
+| Variable | Purpose | Default |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | Google Gemini cloud AI (`gemini-3-flash-preview` → `gemini-3.1-flash-lite` → `gemma-4-31b-it`) | *(optional)* |
+| `GROQ_API_KEY` | Groq cloud AI (`llama-3.3-70b-versatile`) | *(optional)* |
+| `OPENROUTER_API_KEY` | OpenRouter cloud fallback (`meta-llama/llama-3.3-70b-instruct:free`) | *(optional)* |
+| `HF_TOKEN` | Hugging Face Inference fallback (`Qwen/Qwen2.5-72B-Instruct`) | *(optional)* |
+| `ENABLE_LOCAL_MODELS` | Set to `1` to load local CoEdIT/PyTorch models (`0` for Render Free Tier) | `0` |
 
 ---
 
